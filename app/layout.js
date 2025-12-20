@@ -1,7 +1,8 @@
 import { Outfit } from "next/font/google";
 import "./globals.css";
+import AppContextProvider from "@/Context/AppContext"; 
 
-const outfit=Outfit({subsets:['latin'], weigth:["400","500","600","700"]})
+const outfit = Outfit({ subsets: ['latin'], weight: ["400", "500", "600", "700"] })
 
 export const metadata = {
   title: "Blog App",
@@ -11,10 +12,11 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body
-        className={outfit.className}
-      >
-        {children}
+      <body className={outfit.className}>
+       
+        <AppContextProvider>
+          {children}
+        </AppContextProvider>
       </body>
     </html>
   );

@@ -15,10 +15,14 @@ const LoadDb = async () => {
 
 LoadDb();
 
+// Api EngPoint to get all Blogs
 export async function GET() {
-  return NextResponse.json({ msg: "Api is working" });
+  const blogs=await BlogModel.find({});
+  return NextResponse.json({blogs});
 }
 
+
+// Api EndPoint For Uploading Blogs
 export async function POST(request) {
   try {
     await ConnectDb();
