@@ -49,40 +49,82 @@ export async function DELETE(request) {
 }
 
 // Api EndPoint For Uploading Blogs
+// export async function POST(request) {
+//   try {
+//     await ConnectDb();
+//     const formData = await request.formData();
+//     const image = formData.get("image");
+
+//     if (!image) {
+//       return NextResponse.json(
+//         { error: "No image provided" },
+//         { status: 400 }
+//       );
+//     }
+
+//     const timestamp = Date.now();
+//     const buffer = Buffer.from(await image.arrayBuffer());
+//     const fileName = `${timestamp}_${image.name}`;
+
+//     await writeFile(`./public/${fileName}`, buffer);
+    
+//     const blogData = {
+//       title: formData.get("title"),
+//       description: formData.get("description"),
+//       category: formData.get("category"),
+//       author: formData.get("author"),
+//       image: `/${fileName}`,
+//       authorImg: formData.get("authorImg"),
+//     };
+//     console.log(blogData)
+//     await BlogModel.create(blogData);
+
+//     return NextResponse.json({ success: true, msg: "Blog added" });
+
+//   } catch (err) {
+//     console.error(err);
+//     return NextResponse.json(
+//       { success: false, msg: "Server error" },
+//       { status: 500 }
+//     );
+//   }
+// }
+
+
+
 export async function POST(request) {
   try {
     await ConnectDb();
     const formData = await request.formData();
-    const image = formData.get("image");
 
-    if (!image) {
+    
+    const imageUrl = formData.get("image");
+
+    if (!imageUrl) {
       return NextResponse.json(
-        { error: "No image provided" },
+        { success: false, msg: "No image URL provided" },
         { status: 400 }
       );
     }
 
-    const timestamp = Date.now();
-    const buffer = Buffer.from(await image.arrayBuffer());
-    const fileName = `${timestamp}_${image.name}`;
-
-    await writeFile(`./public/${fileName}`, buffer);
-    
     const blogData = {
       title: formData.get("title"),
       description: formData.get("description"),
       category: formData.get("category"),
       author: formData.get("author"),
-      image: `/${fileName}`,
+      image: imageUrl, 
       authorImg: formData.get("authorImg"),
     };
-    console.log(blogData)
+
+    console.log("Saving Blog Data:", blogData);
+    
+   
     await BlogModel.create(blogData);
 
-    return NextResponse.json({ success: true, msg: "Blog added" });
+    return NextResponse.json({ success: true, msg: "Blog added successfully" });
 
   } catch (err) {
-    console.error(err);
+    console.error("Database Error:", err);
     return NextResponse.json(
       { success: false, msg: "Server error" },
       { status: 500 }

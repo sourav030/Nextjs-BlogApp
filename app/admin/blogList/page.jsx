@@ -9,7 +9,7 @@ const AdminPage = () => {
 
   useEffect(() => {
     fetchBlogs();
-  }, [blogData]);
+  }, []);
 
  const deleteBlogHandler = async (id) => {
   try {
