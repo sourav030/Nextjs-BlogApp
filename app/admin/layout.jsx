@@ -1,7 +1,8 @@
 import { assets } from "@/Asset/assets";
 import Sidebar from "@/Components/adminComponents/Sidebar";
 import Image from "next/image";
- import { ToastContainer, toast } from 'react-toastify';
+import { ToastContainer, toast } from 'react-toastify';
+import AppContextProvider from "@/Context/AppContext"; 
 
 export default function Layout({children}){
 return (
@@ -14,7 +15,11 @@ return (
                   <h3 className="font-medium ">Admin Panel</h3>
                     <Image src={assets.profile_icon} alt="" width={40}/>
                 </div>
-               {children}
+                <AppContextProvider>
+
+                {children}
+                </AppContextProvider>
+
             </div>
       </div>
       

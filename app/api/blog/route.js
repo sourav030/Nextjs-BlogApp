@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 import { writeFile } from "fs/promises";
 import BlogModel from "@/lib/models/BlogModel";
 
-export const runtime = "nodejs"; // IMPORTANT
+export const runtime = "nodejs";
 
 const LoadDb = async () => {
   try {
@@ -15,12 +15,38 @@ const LoadDb = async () => {
 
 LoadDb();
 
-// Api EngPoint to get all Blogs
 export async function GET() {
   const blogs=await BlogModel.find({});
   return NextResponse.json({blogs});
 }
 
+
+
+export async function DELETE(request) {
+    await LoadDb();
+
+    try {
+        
+        const data = await request.json(); 
+        const blogId = data.id; 
+
+        if (!blogId) {
+            return NextResponse.json({ msg: "ID missing in body" }, { status: 400 });
+        }
+
+        const result = await BlogModel.findByIdAndDelete(blogId);
+
+        if (!result) {
+            return NextResponse.json({ msg: "Blog not found" }, { status: 404 });
+        }
+
+        return NextResponse.json({ msg: "Blog Deleted from Body ID" });
+
+    } catch (err) {
+        console.log("Error:", err);
+        return NextResponse.json({ msg: "Server Error" }, { status: 500 });
+    }
+}
 
 // Api EndPoint For Uploading Blogs
 export async function POST(request) {

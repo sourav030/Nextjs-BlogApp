@@ -1,6 +1,7 @@
 import React from 'react'
 import Image from 'next/image'
 import { assets } from '@/Asset/assets'
+import Link from 'next/link' 
 
 const Header = () => {
     return (
@@ -9,13 +10,24 @@ const Header = () => {
                 <Image
                     src={assets.logo}
                     width={180}
-                    alt=''
-                    className='w-130px sm:w-auto'
+                    alt='logo'
+                    className='w-[130px] sm:w-auto'
                 />
 
-                <button className='flex items-center gap-2 font-medium py-1 px-3 sm:py-3 sm:px-6 border border-black shadow-[-7px_7px_0px_#000000]'>
-                    Get Started <Image src={assets.arrow} alt='' />
-                </button>
+             
+                <div className='flex gap-4'>
+                   
+                    <Link href='/admin/addProduct'> 
+                        <button className='hidden sm:flex items-center gap-2 font-medium py-1 px-3 sm:py-3 sm:px-6 border border-black shadow-[-7px_7px_0px_#000000] active:bg-gray-100 transition-all'>
+                            Admin Panel
+                        </button>
+                    </Link>
+
+                   
+                    <button className='flex items-center gap-2 font-medium py-1 px-3 sm:py-3 sm:px-6 border border-black shadow-[-7px_7px_0px_#000000]'>
+                        Get Started <Image src={assets.arrow} alt='' />
+                    </button>
+                </div>
             </div>
 
             <div className='text-center my-8'>
@@ -36,7 +48,6 @@ const Header = () => {
                     </button>
                 </form>
             </div>
-
         </div>
     )
 }
